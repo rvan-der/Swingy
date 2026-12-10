@@ -1,0 +1,200 @@
+package fr.rvander.swingy.models;
+
+import fr.rvander.swingy.HeroClass;
+
+public class Hero {
+	private String name;
+	private HeroClass heroClass;
+	private int level;
+	private int experience;
+	private int xpNeeded;
+	private int attack;
+	private int defense;
+	private int maxHp;
+	private int currentHp;
+	
+	private Hero(Builder builder) {
+		setName(builder.name);
+		setHeroClass(builder.heroClass);
+		setLevel(builder.level);
+		setExperience(builder.experience);
+		setAttack(builder.attack);
+		setDefense(builder.defense);
+		setMaxHp(builder.maxHp);
+		setCurrentHp(builder.currentHp);
+	}
+
+	private void setName(String name) {
+		this.name = name;
+	}
+
+	private void setHeroClass(HeroClass heroClass) {
+		this.heroClass = heroClass;
+	}
+
+	private void setLevel(int level) {
+		this.level = level;
+		this.xpNeeded = (level + 1) * 1000 + (int)Math.pow(level, 2) * 450;
+	}
+	
+	private void setExperience(int experience) {
+		this.experience = experience;
+	}
+
+	private void setAttack(int attack) {
+		this.attack = attack;
+	}
+
+	private void setDefense(int defense) {
+		this.defense = defense;
+	}
+	
+	private void setMaxHp(int maxHp) {
+		this.maxHp = maxHp;
+	}
+
+	private void setCurrentHp(int hp) {
+		this.currentHp = hp;
+	}
+
+	public String getName() {
+		return name;
+	}
+
+	public HeroClass getHeroClass() {
+		return heroClass;
+	}
+
+	public int getLevel() {
+		return level;
+	}
+	
+	public void levelUp() {
+		this.setLevel(this.level + 1);
+	}
+
+	public int getExperience() {
+		return experience;
+	}
+
+	public void addExperience(int experience) {
+		this.experience += experience;
+		while (this.experience >= this.xpNeeded) {
+			this.experience -= this.xpNeeded;
+			levelUp();
+		}
+	}
+
+	public int getXpNeeded() {
+		return xpNeeded;
+	}
+
+	public int getAttack() {
+		return attack;
+	}
+
+	public int getDefense() {
+		return defense;
+	}
+
+	public int getMaxHp() {
+		return maxHp;
+	}
+
+	public int getCurrentHp() {
+		return currentHp;
+	}
+
+	public void addCurrentHp(int hp) {
+		this.currentHp += hp;
+		if (this.currentHp > this.maxHp) {
+			setCurrentHp(this.maxHp);
+		}
+	}
+
+	public void subCurrentHp(int hp) {
+		this.currentHp -= hp;
+		if (this.currentHp < 0) {
+			setCurrentHp(0);
+		}
+	}
+
+	public void addMaxHp(int hp) {
+		this.maxHp += hp;
+		addCurrentHp(hp);
+	}
+
+	public void subMaxHp(int hp) {
+		this.maxHp -= hp;
+		if (this.maxHp < this.currentHp) {
+			setCurrentHp(this.maxHp);
+		}
+	}
+	
+	public static class Builder {
+		private String name;
+		private HeroClass heroClass;
+		private int level;
+		private int experience;
+		private int attack;
+		private int defense;
+		private int maxHp;
+		private int currentHp;
+		
+		public Builder() {
+			this.name = "";
+			this.heroClass = HeroClass.RETIARIUS;
+			this.level = 0;
+			this.experience = 0;
+			this.attack = this.heroClass.getBaseAttack();
+			this.defense = this.heroClass.getBaseDefense();
+			this.maxHp = this.heroClass.getBaseHp();
+			this.currentHp = this.maxHp;
+		}
+
+		public Builder name(String name) {
+			this.name = name;
+			return this;
+		}
+
+		public Builder heroClass(HeroClass heroClass) {
+			this.heroClass = heroClass;
+			return this;
+		}
+
+		public Builder level(int level) {
+			this.level = level;
+			return this;
+		}
+
+		public Builder experience(int experience) {
+			this.experience = experience;
+			return this;
+		}
+
+		public Builder attack(int attack) {
+			this.attack = attack;
+			return this;
+		}
+
+		public Builder defense(int defense) {
+			this.defense = defense;
+			return this;
+		}
+
+		public Builder maxHp(int maxHp) {
+			this.maxHp = maxHp;
+			return this;
+		}
+
+		public Builder currentHp(int currentHp) {
+			this.currentHp = currentHp;
+			return this;
+		}
+		
+		public Hero build() {
+			return new Hero(this);
+		}
+	}
+	
+}
