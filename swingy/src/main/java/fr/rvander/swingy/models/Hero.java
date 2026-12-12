@@ -34,7 +34,7 @@ public class Hero {
 
 	private void setLevel(int level) {
 		this.level = level;
-		this.xpNeeded = (level + 1) * 1000 + (int)Math.pow(level, 2) * 450;
+		this.xpNeeded = level * 1000 + (int)Math.pow(level - 1, 2) * 450;
 	}
 	
 	private void setExperience(int experience) {
@@ -78,6 +78,10 @@ public class Hero {
 	}
 	
 	public void levelUp() {
+		if (this.experience < this.xpNeeded) {
+			return;
+		}
+		this.experience -= this.xpNeeded;
 		this.setLevel(this.level + 1);
 		this.attack = this.attack * 1.05;
 		this.defense = this.defense * 1.05;
@@ -85,15 +89,15 @@ public class Hero {
 	}
 
 	public int getExperience() {
-		return experience;
+		return this.experience;
 	}
 
 	public int getXpNeeded() {
-		return xpNeeded;
+		return this.xpNeeded;
 	}
 
 	public int getAttack() {
-		return (int)attack;
+		return (int)this.attack;
 	}
 
 	public double getInternalAttack() {
@@ -101,7 +105,7 @@ public class Hero {
 	}
 
 	public int getDefense() {
-		return (int)defense;
+		return (int)this.defense;
 	}
 
 	public double getInternalDefense() {
@@ -109,7 +113,7 @@ public class Hero {
 	}
 
 	public int getMaxHp() {
-		return (int)maxHp;
+		return (int)this.maxHp;
 	}
 
 	public double getInternalMaxHp() {
@@ -117,7 +121,7 @@ public class Hero {
 	}
 
 	public int getCurrentHp() {
-		return currentHp;
+		return this.currentHp;
 	}
 
 	public void addCurrentHp(int hp) {
@@ -141,6 +145,9 @@ public class Hero {
 
 	public void subMaxHp(int hp) {
 		this.maxHp -= hp;
+		if (this.maxHp < 0) {
+			this.maxHp = 0;
+		}
 		if (this.currentHp > getMaxHp()) {
 			setCurrentHp(getMaxHp());
 		}
@@ -159,7 +166,7 @@ public class Hero {
 		public Builder() {
 			this.name = "";
 			this.heroClass = HeroClass.RETIARIUS;
-			this.level = 0;
+			this.level = 1;
 			this.experience = 0;
 			this.attack = this.heroClass.getBaseAttack();
 			this.defense = this.heroClass.getBaseDefense();

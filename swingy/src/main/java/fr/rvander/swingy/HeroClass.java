@@ -5,7 +5,7 @@ import java.util.HashMap;
 public enum HeroClass {
 	RETIARIUS(0, "Retiarius", 10, 10, 100),
 	SECUTOR(1, "Secutor", 5, 20, 80),
-	SAGITTARIUS(2, "Sagittarius", 20, 5, 80);
+	SAGITTARIUS(2, "Sagittarius", 20, 5, 90);
 	
 	private Integer id;
 	private String name;

@@ -7,10 +7,14 @@ import java.sql.SQLException;
 
 public class SwingyDatabaseAPI {
 
-    private static String jdbcUrl = "jdbc:h2:./test";
-        // "jdbc:h2:./swingyDB;INIT=runscript from 'classpath:init.sql';";
+    private static String jdbcUrl = "jdbc:h2:~/.local/swingy/swingyDB;" +
+                                    "INIT=runscript from 'classpath:init.sql'";
     private static PreparedStatement insertHeroPs = null;
     private static Connection connection = null;
+
+    public static Connection getConnection() {
+        return connection;
+    }
 
     public static void connect() throws SQLException {
         if (connection == null) {
@@ -35,6 +39,7 @@ public class SwingyDatabaseAPI {
         insertHeroPs.setDouble(5, hero.getInternalDefense());
         insertHeroPs.setDouble(6, hero.getInternalMaxHp());
         insertHeroPs.setInt(7, hero.getCurrentHp());
+        insertHeroPs.execute();
     }
 
     public static void disconnect() throws SQLException {

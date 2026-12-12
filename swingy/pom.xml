@@ -50,7 +50,6 @@
             <release>25</release>
           </configuration>
         </plugin>
-
         <plugin>
           <artifactId>maven-jar-plugin</artifactId>
           <version>3.5.1</version>
@@ -83,8 +82,19 @@
               </execution>
           </executions>
       </plugin>
-
-      </plugins>
+      <plugin>
+        <artifactId>maven-clean-plugin</artifactId>
+        <version>3.5.0</version>
+        <configuration>
+          <filesets>
+            <fileset>
+              <directory>/~/.local/swingy/</directory>
+              <followSymlinks>true</followSymlinks>
+            </fileset>
+          </filesets>
+        </configuration>
+      </plugin>
+    </plugins>
   </build>
 
 </project>
