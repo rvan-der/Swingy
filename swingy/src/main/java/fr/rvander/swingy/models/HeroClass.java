@@ -1,4 +1,4 @@
-package fr.rvander.swingy;
+package fr.rvander.swingy.models;
 
 import java.util.HashMap;
 

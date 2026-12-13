@@ -25,7 +25,6 @@
       <groupId>com.h2database</groupId>
       <artifactId>h2</artifactId>
       <version>2.5.252</version>
-      <!-- <scope>runtime</scope> -->
     </dependency>
     <dependency>
       <groupId>org.junit.jupiter</groupId>
@@ -82,18 +81,18 @@
               </execution>
           </executions>
       </plugin>
-      <plugin>
+      <!-- <plugin>
         <artifactId>maven-clean-plugin</artifactId>
         <version>3.5.0</version>
         <configuration>
           <filesets>
             <fileset>
-              <directory>/~/.local/swingy/</directory>
-              <followSymlinks>true</followSymlinks>
+              <directory>./testDB</directory>
+              <followSymlinks>false</followSymlinks>
             </fileset>
           </filesets>
         </configuration>
-      </plugin>
+      </plugin> -->
     </plugins>
   </build>
 

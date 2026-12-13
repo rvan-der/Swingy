@@ -7,45 +7,188 @@ import java.sql.SQLException;
 
 public class SwingyDatabaseAPI {
 
-    private static String jdbcUrl = "jdbc:h2:~/.local/swingy/swingyDB;" +
-                                    "INIT=runscript from 'classpath:init.sql'";
-    private static PreparedStatement insertHeroPs = null;
-    private static Connection connection = null;
+    private static SwingyDatabaseAPI instance = null;
+    private Connection connection = null;
+    private boolean connectionSuccess = true;
+    private String connectionErrorMsg = "";
+    private PreparedStatement insertHeroPs = null;
+    private boolean insertionSuccess = true;
+    private String insertionErrorMsg = "";
+    private PreparedStatement updateHeroPs = null;
+    private boolean updateSuccess = true;
+    private String updateErrorMsg = "";
 
-    public static Connection getConnection() {
-        return connection;
-    }
+    private SwingyDatabaseAPI() {}
 
-    public static void connect() throws SQLException {
-        if (connection == null) {
-            connection = DriverManager.getConnection(jdbcUrl);
+    public static SwingyDatabaseAPI getAPI() {
+        if (instance == null) {
+            return new SwingyDatabaseAPI();
         }
+        return instance;
     }
 
-    public static void insertHero(Hero hero) throws SQLException {
-        if (insertHeroPs == null) {
-            insertHeroPs = connection.prepareStatement(
-                """
-                insert into HEROES (
-                name, heroClass, experience, attack, defense, maxHp, currentHp
-                ) values (?, ?, ?, ?, ?, ?, ?)
-                """
+    public void connect(String database) {
+        this.connectionSuccess = true;
+        this.connectionErrorMsg = "";
+        if (this.connection == null) {
+            if (database == "") {
+                database = "~/.local/swingy/swingyDB";
+            }
+            String jdbcUrl = String.format(
+                "jdbc:h2:%s;INIT=runscript from 'classpath:init.sql'",
+                database
             );
+            try {
+                this.connection = DriverManager.getConnection(jdbcUrl);
+            } catch (SQLException e) {
+                this.connection = null;
+                this.connectionSuccess = false;
+                this.connectionErrorMsg = e.getMessage();
+                return;
+            }
         }
-        insertHeroPs.setString(1, hero.getName());
-        insertHeroPs.setInt(2, hero.getHeroClass().getValue());
-        insertHeroPs.setInt(3, hero.getExperience());
-        insertHeroPs.setDouble(4, hero.getInternalAttack());
-        insertHeroPs.setDouble(5, hero.getInternalDefense());
-        insertHeroPs.setDouble(6, hero.getInternalMaxHp());
-        insertHeroPs.setInt(7, hero.getCurrentHp());
-        insertHeroPs.execute();
+        else {
+            this.connectionSuccess = false;
+            this.connectionErrorMsg = "Already connected to a database.";
+        }
     }
 
-    public static void disconnect() throws SQLException {
-        if (connection != null && !connection.isClosed()) {
-            connection.close();
+    public Connection getConnection() {
+        return this.connection;
+    }
+
+    public boolean isConnected() {
+        if (this.connection != null) {
+            return true;
         }
-        connection = null;
+        return false;
+    }
+
+    public boolean connectionSuccess() {
+        return this.connectionSuccess;
+    }
+
+    public String connectionErrorMsg() {
+        return this.connectionErrorMsg;
+    }
+
+    public void insertHero(Hero hero) {
+        this.insertionSuccess = true;
+        this.insertionErrorMsg = "";
+        if (connection == null) {
+            this.insertionSuccess = false;
+            this.insertionErrorMsg = "No connection";
+            return;
+        }
+        if (this.insertHeroPs == null) {
+            try {
+                this.insertHeroPs = connection.prepareStatement(
+                    """
+                    INSERT INTO heroes (
+                        name,
+                        heroClass,
+                        experience,
+                        attack,
+                        defense,
+                        maxHp,
+                        currentHp)
+                    VALUES (?, ?, ?, ?, ?, ?, ?)
+                    """
+                );
+            } catch (SQLException e) {
+                this.insertionSuccess = false;
+                this.insertionErrorMsg = e.getMessage();
+                return;
+            }
+        }
+        try {
+            this.insertHeroPs.setString(1, hero.getName());
+            this.insertHeroPs.setInt(2, hero.getHeroClass().getValue());
+            this.insertHeroPs.setInt(3, hero.getExperience());
+            this.insertHeroPs.setDouble(4, hero.getInternalAttack());
+            this.insertHeroPs.setDouble(5, hero.getInternalDefense());
+            this.insertHeroPs.setDouble(6, hero.getInternalMaxHp());
+            this.insertHeroPs.setInt(7, hero.getCurrentHp());
+            this.insertHeroPs.execute();
+        } catch (SQLException e) {
+            this.insertionSuccess = false;
+            this.insertionErrorMsg = e.getMessage();
+            return;
+        }
+    }
+
+    public boolean insertionSuccess() {
+        return this.insertionSuccess;
+    }
+
+    public String insertionErrorMsg() {
+        return this.insertionErrorMsg;
+    }
+
+    public void updateHero(Hero hero) {
+        this.updateSuccess = true;
+        this.updateErrorMsg = "";
+        if (connection == null) {
+            this.updateSuccess = false;
+            this.updateErrorMsg = "No connection";
+            return;
+        }
+        if (this.updateHeroPs == null) {
+            try {
+                this.updateHeroPs = connection.prepareStatement(
+                    """
+                    update HEROES
+                    set heroClass = ?,
+                        experience = ?,
+                        attack = ?,
+                        defense = ?,
+                        maxHp = ?,
+                        currentHp = ?
+                    where name = ?
+                    """
+                );
+            } catch (SQLException e) {
+                this.updateSuccess = false;
+                this.updateErrorMsg = e.getMessage();
+                return;
+            }
+        }
+        try {
+            this.updateHeroPs.setInt(1, hero.getHeroClass().getValue());
+            this.updateHeroPs.setInt(2, hero.getExperience());
+            this.updateHeroPs.setDouble(3, hero.getInternalAttack());
+            this.updateHeroPs.setDouble(4, hero.getInternalDefense());
+            this.updateHeroPs.setDouble(5, hero.getInternalMaxHp());
+            this.updateHeroPs.setInt(6, hero.getCurrentHp());
+            this.updateHeroPs.setString(7, hero.getName());
+            this.updateHeroPs.execute();
+        } catch (SQLException e) {
+            this.updateSuccess = false;
+            this.updateErrorMsg = e.getMessage();
+            return;
+        }
+    }
+
+    public boolean updateSuccess() {
+        return this.updateSuccess;
+    }
+
+    public String updateErrorMsg() {
+        return this.updateErrorMsg;
+    }
+
+    public void disconnect() {
+        if (connection == null) {
+            return;
+        }
+        try {
+            if (!connection.isClosed()) {
+                insertHeroPs = null;
+                connection.close();
+            }
+            connection = null;
+        } catch (SQLException e) {
+            connection = null;
+        }
     }
 }

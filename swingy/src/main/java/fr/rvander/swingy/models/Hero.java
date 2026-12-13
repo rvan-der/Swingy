@@ -1,7 +1,5 @@
 package fr.rvander.swingy.models;
 
-import fr.rvander.swingy.HeroClass;
-
 public class Hero {
 	private String name;
 	private HeroClass heroClass;
@@ -12,6 +10,7 @@ public class Hero {
 	private double defense;
 	private double maxHp;
 	private int currentHp;
+	private Item helm;
 	
 	private Hero(Builder builder) {
 		setName(builder.name);
@@ -22,6 +21,7 @@ public class Hero {
 		setDefense(builder.defense);
 		setMaxHp(builder.maxHp);
 		setCurrentHp(builder.currentHp);
+		setHelm(builder.helm);
 	}
 
 	private void setName(String name) {
@@ -152,7 +152,15 @@ public class Hero {
 			setCurrentHp(getMaxHp());
 		}
 	}
+
+	private void setHelm(Item helm) {
+		this.helm = helm;
+	}
 	
+	public Item getHelm() {
+		return this.helm;
+	}
+
 	public static class Builder {
 		private String name;
 		private HeroClass heroClass;
@@ -162,6 +170,7 @@ public class Hero {
 		private double defense;
 		private double maxHp;
 		private int currentHp;
+		private Item helm;
 		
 		public Builder() {
 			this.name = "";
@@ -172,6 +181,7 @@ public class Hero {
 			this.defense = this.heroClass.getBaseDefense();
 			this.maxHp = this.heroClass.getBaseHp();
 			this.currentHp = (int)this.maxHp;
+			this.helm = null;
 		}
 
 		public Builder name(String name) {
@@ -211,6 +221,11 @@ public class Hero {
 
 		public Builder currentHp(int currentHp) {
 			this.currentHp = currentHp;
+			return this;
+		}
+
+		public Builder helm(Item helm) {
+			this.helm = helm;
 			return this;
 		}
 		

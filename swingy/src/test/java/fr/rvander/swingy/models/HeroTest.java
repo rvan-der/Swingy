@@ -4,8 +4,6 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 
 import org.junit.jupiter.api.Test;
 
-import fr.rvander.swingy.HeroClass;
-
 public class HeroTest {
 
     @Test

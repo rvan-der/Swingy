@@ -1,7 +1,5 @@
 package fr.rvander.swingy.models;
 
-import fr.rvander.swingy.HeroClass;
-
 public class HeroFactory {
 
 	private static HeroFactory instance = null;

@@ -1,10 +1,12 @@
-create table if not exists HEROES (
-    id int primary key not null AUTO_INCREMENT,
-    name varchar(15) unique not null,
-    heroClass int not null,
-    experience int not null,
-    attack float not null,
-    defense float not null,
-    maxHp float not null,
-    currentHp int not null
-)
+CREATE TABLE IF NOT EXISTS heroes (
+    id INT PRIMARY KEY NOT NULL AUTO_INCREMENT,
+    name VARCHAR(15) UNIQUE NOT NULL,
+    heroClass INT NOT NULL,
+    experience INT NOT NULL,
+    attack FLOAT NOT NULL,
+    defense FLOAT NOT NULL,
+    maxHp FLOAT NOT NULL,
+    currentHp INT NOT NULL,
+    helm JAVA_OBJECT,
+    weapon JAVA_OBJECT,
+    armor JAVA_OBJECT)
