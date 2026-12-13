@@ -45,6 +45,17 @@ public class SwingyDatabaseAPITest {
         Hero hero1 = HeroFactory.getFactory()
         .newHero("testSameHero", HeroClass.RETIARIUS);
 
+        Item helm = new Item.Builder()
+            .category(ItemCategory.HELM)
+            .baseBuff(10)
+            .level(3)
+            .name("testHelm")
+            .rarity(ItemRarity.LEGENDARY)
+            .build();
+
+        hero1.equipHelm(helm);
+        System.out.println(hero1);
+
         dbAPI.insertHero(hero1);
         assertTrue(dbAPI.insertionSuccess());
         assertEquals("", dbAPI.insertionErrorMsg());
@@ -77,8 +88,8 @@ public class SwingyDatabaseAPITest {
         assertTrue(dbAPI.updateSuccess());
         assertEquals("", dbAPI.updateErrorMsg());
         
-        Hero hero2 = HeroFactory.getFactory()
-        .newHero("updateNotExist", HeroClass.RETIARIUS);
+        // Hero hero2 = HeroFactory.getFactory()
+        // .newHero("updateNotExist", HeroClass.RETIARIUS);
 
         // dbAPI.updateHero(hero2);
         // assertFalse(dbAPI.updateSuccess());

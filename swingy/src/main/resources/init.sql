@@ -7,6 +7,6 @@ CREATE TABLE IF NOT EXISTS heroes (
     defense FLOAT NOT NULL,
     maxHp FLOAT NOT NULL,
     currentHp INT NOT NULL,
-    helm JAVA_OBJECT,
-    weapon JAVA_OBJECT,
-    armor JAVA_OBJECT)
+    helm VARBINARY(511),
+    weapon VARBINARY(511),
+    armor VARBINARY(511))

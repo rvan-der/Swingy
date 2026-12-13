@@ -91,8 +91,11 @@ public class SwingyDatabaseAPI {
                         attack,
                         defense,
                         maxHp,
-                        currentHp)
-                    VALUES (?, ?, ?, ?, ?, ?, ?)
+                        currentHp,
+                        helm,
+                        weapon,
+                        armor)
+                    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
                     """
                 );
             } catch (SQLException e) {
@@ -109,6 +112,15 @@ public class SwingyDatabaseAPI {
             this.insertHeroPs.setDouble(5, hero.getInternalDefense());
             this.insertHeroPs.setDouble(6, hero.getInternalMaxHp());
             this.insertHeroPs.setInt(7, hero.getCurrentHp());
+            this.insertHeroPs.setBytes(
+                8,
+                ItemSerializer.toByteArray(hero.getHelm()));
+            this.insertHeroPs.setBytes(
+                9,
+                ItemSerializer.toByteArray(hero.getWeapon()));
+            this.insertHeroPs.setBytes(
+                10,
+                ItemSerializer.toByteArray(hero.getArmor()));
             this.insertHeroPs.execute();
         } catch (SQLException e) {
             this.insertionSuccess = false;

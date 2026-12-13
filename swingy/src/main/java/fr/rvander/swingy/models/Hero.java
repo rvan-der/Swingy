@@ -11,6 +11,8 @@ public class Hero {
 	private double maxHp;
 	private int currentHp;
 	private Item helm;
+	private Item weapon;
+	private Item armor;
 	
 	private Hero(Builder builder) {
 		setName(builder.name);
@@ -22,6 +24,8 @@ public class Hero {
 		setMaxHp(builder.maxHp);
 		setCurrentHp(builder.currentHp);
 		setHelm(builder.helm);
+		setWeapon(builder.weapon);
+		setArmor(builder.armor);
 	}
 
 	private void setName(String name) {
@@ -65,6 +69,55 @@ public class Hero {
 		this.currentHp = hp;
 	}
 
+	private void setHelm(Item helm) {
+		this.helm = helm;
+	}
+
+	private void setWeapon(Item weapon) {
+		this.weapon = weapon;
+	}
+
+	private void setArmor(Item armor) {
+		this.armor = armor;
+	}
+
+	public void equipHelm(Item item) {
+		if (item.getCategory() != ItemCategory.HELM) {
+			return ;
+		}
+		setHelm(item);
+		if (getCurrentHp() > getMaxHp()) {
+			setCurrentHp(getMaxHp());
+		}
+	}
+
+	public void equipWeapon(Item item) {
+		if (item.getCategory() == ItemCategory.WEAPON) {
+			setWeapon(item);
+		}
+	}
+
+	public void equipArmor(Item item) {
+		if (item.getCategory() == ItemCategory.ARMOR) {
+			setArmor(item);
+		}
+	}
+
+	public void unequipHelm() {
+		setHelm(null);
+		if (getCurrentHp() > getMaxHp()) {
+			setCurrentHp(getMaxHp());
+		}
+	}
+
+	public void unequipWeapon() {
+		setWeapon(null);
+	}
+
+	public void unequipArmor() {
+		setArmor(null);
+	}
+
 	public String getName() {
 		return name;
 	}
@@ -97,7 +150,12 @@ public class Hero {
 	}
 
 	public int getAttack() {
-		return (int)this.attack;
+		int buff = 0;
+		Item armor = getArmor();
+		if (getArmor() != null) {
+			buff = armor.getBuff();
+		}
+		return (int)this.attack + buff;
 	}
 
 	public double getInternalAttack() {
@@ -105,7 +163,12 @@ public class Hero {
 	}
 
 	public int getDefense() {
-		return (int)this.defense;
+		int buff = 0;
+		Item weapon = getWeapon();
+		if (getWeapon() != null) {
+			buff = weapon.getBuff();
+		}
+		return (int)this.defense + buff;
 	}
 
 	public double getInternalDefense() {
@@ -113,7 +176,12 @@ public class Hero {
 	}
 
 	public int getMaxHp() {
-		return (int)this.maxHp;
+		int buff = 0;
+		Item helm = getHelm();
+		if (getHelm() != null) {
+			buff = helm.getBuff();
+		}
+		return (int)this.maxHp + buff;
 	}
 
 	public double getInternalMaxHp() {
@@ -140,7 +208,6 @@ public class Hero {
 
 	public void addMaxHp(int hp) {
 		this.maxHp += hp;
-		addCurrentHp(hp);
 	}
 
 	public void subMaxHp(int hp) {
@@ -148,17 +215,67 @@ public class Hero {
 		if (this.maxHp < 0) {
 			this.maxHp = 0;
 		}
-		if (this.currentHp > getMaxHp()) {
+		if (getCurrentHp() > getMaxHp()) {
 			setCurrentHp(getMaxHp());
 		}
-	}
-
-	private void setHelm(Item helm) {
-		this.helm = helm;
 	}
 	
 	public Item getHelm() {
 		return this.helm;
+	}
+
+	public Item getWeapon() {
+		return this.weapon;
+	}
+
+	public Item getArmor() {
+		return this.armor;
+	}
+
+	public String toString() {
+		String heroStr = String.format(
+			"""
+			hero {
+			    name: %s
+			    class: %s
+			    level: %d
+			    xp: %d
+			    atk: %d
+			    (internal): %f
+			    def: %d
+			    (internal): %f
+			    maxHp: %d
+			    (internal): %f
+			    currentHp: %d
+			""",
+			getName(),
+			getHeroClass().toString(),
+			getLevel(),
+			getExperience(),
+			getAttack(),
+			getInternalAttack(),
+			getDefense(),
+			getInternalDefense(),
+			getMaxHp(),
+			getInternalMaxHp(),
+			getCurrentHp()
+		);
+		Item helm = getHelm();
+		String helmStr = "    helm: " + (helm == null
+			? "null\n"
+			: helm.toString()
+		);
+		Item weapon = getWeapon();
+		String weaponStr = "    weapon: " + (weapon == null
+			? "null\n"
+			: weapon.toString()
+		);
+		Item armor = getArmor();
+		String armorStr = "    armor: " + (armor == null
+			? "null\n"
+			: armor.toString()
+		);
+		return heroStr + helmStr + weaponStr + armorStr + "}";
 	}
 
 	public static class Builder {
@@ -171,6 +288,8 @@ public class Hero {
 		private double maxHp;
 		private int currentHp;
 		private Item helm;
+		private Item weapon;
+		private Item armor;
 		
 		public Builder() {
 			this.name = "";
@@ -182,6 +301,8 @@ public class Hero {
 			this.maxHp = this.heroClass.getBaseHp();
 			this.currentHp = (int)this.maxHp;
 			this.helm = null;
+			this.weapon = null;
+			this.armor = null;
 		}
 
 		public Builder name(String name) {
@@ -226,6 +347,16 @@ public class Hero {
 
 		public Builder helm(Item helm) {
 			this.helm = helm;
+			return this;
+		}
+
+		public Builder weapon(Item weapon) {
+			this.weapon = weapon;
+			return this;
+		}
+
+		public Builder armor(Item armor) {
+			this.armor = armor;
 			return this;
 		}
 		
