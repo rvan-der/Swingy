@@ -1,6 +1,6 @@
 package fr.rvander.swingy.models;
 
-public enum ItemRarity {
+public enum Rarity {
     NONE,
     COMMON,
     RARE,

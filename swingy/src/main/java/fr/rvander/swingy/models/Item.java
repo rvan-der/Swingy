@@ -4,7 +4,7 @@ import java.io.Serializable;
 
 public class Item implements Serializable {
     private ItemCategory category;
-    private ItemRarity rarity;
+    private Rarity rarity;
     private String name;
     private int level;
     private int baseBuff;
@@ -21,7 +21,7 @@ public class Item implements Serializable {
         this.category = category;
     }
 
-    private void setRarity(ItemRarity rarity) {
+    private void setRarity(Rarity rarity) {
         this.rarity = rarity;
     }
 
@@ -53,7 +53,7 @@ public class Item implements Serializable {
         return this.name;
     }
 
-    public ItemRarity getRarity() {
+    public Rarity getRarity() {
         return this.rarity;
     }
 
@@ -80,14 +80,14 @@ public class Item implements Serializable {
 
     public static class Builder {
         private ItemCategory category;
-        private ItemRarity rarity;
+        private Rarity rarity;
         private String name;
         private int level;
         private int baseBuff;
 
         public Builder() {
             this.category = ItemCategory.HELM;
-            this.rarity = ItemRarity.COMMON;
+            this.rarity = Rarity.COMMON;
             this.name = "default";
             this.level = 1;
             this.baseBuff = 0;
@@ -98,7 +98,7 @@ public class Item implements Serializable {
             return this;
         }
 
-        public Builder rarity(ItemRarity rarity) {
+        public Builder rarity(Rarity rarity) {
             this.rarity = rarity;
             return this;
         }

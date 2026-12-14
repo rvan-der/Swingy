@@ -50,7 +50,7 @@ public class SwingyDatabaseAPITest {
             .baseBuff(10)
             .level(3)
             .name("testHelm")
-            .rarity(ItemRarity.LEGENDARY)
+            .rarity(Rarity.LEGENDARY)
             .build();
 
         hero1.equipHelm(helm);

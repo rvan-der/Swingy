@@ -15,12 +15,18 @@ public enum HeroClass {
 	private static HashMap<Integer, HeroClass> map = new HashMap<>();
 
 	static {
-		for (HeroClass HeroClass : HeroClass.values()) {
-            map.put(HeroClass.id, HeroClass);
+		for (HeroClass heroClass : HeroClass.values()) {
+            map.put(heroClass.id, heroClass);
         }
 	}
 	
-	private HeroClass(int id, String name, int baseAtk, int baseDef, int baseHp) {
+	private HeroClass(
+		int id,
+		String name,
+		int baseAtk,
+		int baseDef,
+		int baseHp
+	) {
 		this.id = Integer.valueOf(id);
 		this.name = name;
 		this.baseAttack = baseAtk;

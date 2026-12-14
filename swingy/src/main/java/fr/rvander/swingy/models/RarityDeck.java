@@ -5,23 +5,23 @@ import java.util.Collections;
 import java.util.HashMap;
 
 public class RarityDeck {
-    private ArrayList<ItemRarity> deck;
-    private HashMap<ItemRarity, Integer> counts;
+    private ArrayList<Rarity> deck;
+    private HashMap<Rarity, Integer> counts;
 
     public RarityDeck() {
         this.deck = new ArrayList<>();
-        for (ItemRarity rarity: ItemRarity.values()) {
+        for (Rarity rarity: Rarity.values()) {
             this.counts.put(rarity, 0);
         }
     }
 
-    public void setCount(ItemRarity rarity, int value) {
+    public void setRarityCount(Rarity rarity, int value) {
         this.counts.put(rarity, Integer.valueOf(value));
     }
 
     private void initDeck() {
         this.deck.clear();
-        for (ItemRarity rarity: ItemRarity.values()) {
+        for (Rarity rarity: Rarity.values()) {
             for (int i = 0; i < this.counts.get(rarity); i++) {
                 this.deck.add(rarity);
             }
@@ -29,12 +29,12 @@ public class RarityDeck {
         Collections.shuffle(this.deck);
     }
 
-    public ItemRarity draw() {
+    public Rarity draw() {
         if (this.deck.size() == 0) {
             this.initDeck();
         }
         if (this.deck.size() == 0) {
-            return ItemRarity.NONE;
+            return Rarity.NONE;
         }
         return this.deck.removeLast();
     }

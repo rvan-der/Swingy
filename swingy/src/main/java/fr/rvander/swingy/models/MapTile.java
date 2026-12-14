@@ -6,7 +6,7 @@ public class MapTile {
 
     public MapTile() {
         this.ennemy = null;
-        this.text = "You're advancing through twe woods.";
+        this.text = "You are advancing through twe woods.";
     }
 
     public String getText() {
